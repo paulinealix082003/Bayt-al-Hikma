@@ -1,0 +1,77 @@
+/* livre en trois dimensions */
+.binding{display:block;width:100%;height:auto}
+.book3d{position:relative;aspect-ratio:2/3;width:100%;transform-style:preserve-3d;transform:perspective(1000px) rotateY(-14deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.b-cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);z-index:2}
+.b-cover .binding{height:100%;border-radius:2px 5px 5px 2px;backface-visibility:hidden}
+.b-inside{position:absolute;inset:0;background:#6e2f36 url(../assets/img/parchment.jpg);background-blend-mode:multiply;transform:rotateY(180deg);backface-visibility:hidden;border:6px solid #3a1b16}
+.b-pages{position:absolute;inset:3px 5px 3px 2px;display:grid;place-items:center;text-align:center;padding:10%;overflow:hidden;background:url(../assets/img/parchment.jpg);color:#5a1f27;border:1px solid #a57f33;outline:2px solid #a57f33;outline-offset:-9px;font-size:.9rem;transform:translateZ(-1px);box-shadow:5px 2px 0 -1px #cdbb91,9px 5px 0 -3px #b9a57a,16px 16px 22px #0006}
+.b-spine{position:absolute;top:0;bottom:0;left:-10px;width:10px;background:linear-gradient(90deg,#0008,#0000),var(--c);transform-origin:right;transform:rotateY(-60deg)}
+a:hover>.book3d,a:focus-visible>.book3d,.stage:hover .book3d{transform:perspective(1000px) rotateY(-3deg) translateY(-7px)}
+a:hover>.book3d .b-cover,a:focus-visible>.book3d .b-cover,.stage:hover .b-cover{transform:rotateY(-45deg)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.6rem 1rem 1.1rem;background:var(--surface);border-radius:16px;transition:box-shadow .25s,transform .25s}
+.dark .card{background:#ffffff08}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.card-link{width:100%;color:inherit;text-decoration:none}
+.card .book3d{width:80%;margin:0 auto}
+.card h3{margin:1rem 0 0}.card p{margin:.15rem 0}
+.card .btn{margin-top:auto;width:100%}
+.price{font-weight:600}
+.big-price{font:700 2.1rem Cormorant,serif;margin:.4rem 0}.big-price small{font:400 .8rem Inter;color:var(--muted)}
+.empty{grid-column:1/-1}
+
+/* catalogue */
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.toolbar input{width:min(22rem,100%);border-radius:2rem}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--fg);padding:.65rem 1.2rem;cursor:pointer;font:600 .88rem Inter}
+.seg button[aria-pressed=true]{background:var(--green);color:#f1e6cc}
+.shop{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.2rem;align-items:start}
+.themes,.box{background:var(--surface);border-radius:16px;padding:1.2rem 1.25rem}
+.themes h2{margin:0 0 .6rem;font-size:1.3rem}
+.themes>button{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);padding:.6rem .4rem;cursor:pointer;font:400 .86rem Inter;transition:padding .2s,background .2s}
+.themes>button:hover{padding-left:.8rem}
+.themes>button[aria-pressed=true]{background:var(--green);color:#f1e6cc;border-radius:10px;border-color:transparent}
+#more{display:flex;flex-direction:column;gap:.7rem;margin-top:1rem}
+.resline{margin:0 0 .8rem;display:flex;gap:1rem}
+
+/* fiche */
+.product{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr) 280px;gap:2.2rem;align-items:start}
+.stage{padding:.4rem 1rem;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.thumbs{display:flex;gap:.7rem;margin-top:1.6rem;justify-content:center}
+.thumbs button{width:76px;height:76px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;overflow:hidden;transition:transform .2s}
+.thumbs button:hover{transform:translateY(-4px);border-color:var(--gold)}
+.thumbs svg{display:block;width:100%;height:100%;border-radius:3px}
+.thumbs .binding{object-fit:contain}
+.info h1{margin-bottom:0}.info h2{font-size:1.35rem;margin-top:0}
+.ar-title{margin:0;font-size:1.5rem;color:var(--link);text-align:left}
+details[open]>summary::after{rotate:180deg}
+.buy{display:flex;flex-direction:column;gap:1rem}
+.buy .box{display:flex;flex-direction:column;gap:.7rem}.buy h2{margin:0;font-size:1.3rem}
+.buy dl{margin:0}.buy dl div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.buy dt{font-weight:600}.buy dd{margin:0;text-align:right}
+.quote{margin:0;text-align:center}.quote blockquote{margin:0;font-size:1.35rem}.quote figcaption{font:italic 500 1.05rem/1.4 Cormorant,serif}
+.heirs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem}
+.heirs li{display:flex;flex-direction:column;padding:.7rem .9rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px}
+.heirs a,.heirs strong{font:700 1.15rem Cormorant,serif}.heirs span{font-size:.85rem;color:var(--muted)}
+
+/* lecture */
+dialog{border:0;background:none;padding:0;width:min(960px,96vw);max-height:96vh;perspective:1800px}
+dialog::backdrop{background:#080b14e6}
+dialog[open]{animation:open .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:scale(.6) rotateX(35deg)}}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:#3a1b16;padding:14px;border-radius:6px}
+.sheet,.leaf{color:#29231F}
+.sheet a,.leaf a{color:#722F38}
+.sheet{padding:1.6rem 1.8rem}
+.leaf{background:url(../assets/img/parchment.jpg);border:3px solid #a57f33;outline:1px solid #722F38;outline-offset:-10px}
+.leaf{min-height:430px;padding:2.2rem;font-size:1.1rem}
+.leaf.left{text-align:center}
+.leaf.right{transform-origin:left;box-shadow:inset 30px 0 40px -20px #5a351699}
+.leaf h3{color:#722F38;font-size:1.8rem}
+.ar-big{font-size:2.4rem;color:#722F38;margin:2rem 0 0}
+.turn-next{animation:turnn .6s ease-out}.turn-prev{animation:turnp .6s ease-out}
+@keyframes turnn{from{transform:rotateY(-95deg);filter:brightness(.7)}}
+@keyframes turnp{from{transform:rotateY(60deg);filter:brightness(.7)}}
+.reader-bar{display:flex;gap:.8rem;justify-content:center;align-items:center;color:#f3e9cf;padding:1rem;flex-wrap:wrap}

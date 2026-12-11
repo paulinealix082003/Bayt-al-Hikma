@@ -1,0 +1,4 @@
+:root{--green:#183B32;--night:#10261f;--ink:#29231F;--gold:#B99A60;--paper:#EEE5D2;--wine:#722F38;--lapis:#1F3A6B;
+  --gold-grad:linear-gradient(110deg,#c9a15c,#f1d9a0 40%,#cfa862 65%,#eed397);
+  --bg:var(--paper);--fg:var(--ink);--surface:#fbf6ea;--line:#8a6d3826;--shadow:0 18px 40px -28px #3a2a1466;--muted:#53483d;--link:var(--wine)}
+:root.dark{--bg:#1b1714;--fg:#EEE5D2;--surface:#29231F;--muted:#bfb29c;--link:#d9bd82}

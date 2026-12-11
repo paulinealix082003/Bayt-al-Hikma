@@ -1,0 +1,35 @@
+/* « Je ne sais pas quoi lire » */
+.finder{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;padding:2rem 2.2rem;border-radius:24px;background:var(--green);color:#f1e6cc}
+.finder h2{margin:0}.finder p{margin:.2rem 0}.finder .actions{display:flex;flex-wrap:wrap;gap:.8rem}.finder .btn.ghost{color:#f1e6cc}
+.quiz{max-width:680px}
+.bar{height:6px;border-radius:99px;background:#b99a6033;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.quiz fieldset{border:0;padding:0;margin:1.8rem 0 0}.quiz legend{font:700 1.6rem Cormorant,serif;margin-bottom:1rem;padding:0}.quiz legend:focus{outline:none}
+.quiz legend small{display:block;font:400 .85rem Inter,system-ui,sans-serif;color:var(--muted)}
+.choice{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.2rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer}
+.choice:has(:checked){border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.choice input{accent-color:var(--green);margin:0}
+.who{display:block;margin-top:1rem}.who[hidden]{display:none}.who select{display:block;width:100%;margin-top:.3rem;padding:.7rem;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+.quiz-nav{display:flex;justify-content:space-between;gap:.8rem;margin-top:1.5rem}
+.suggestions{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;margin-top:1.5rem}
+.suggestions.single{max-width:420px;margin-inline:auto}
+.suggestion{display:flex;flex-direction:column;text-align:center;padding:1.6rem;border-radius:22px;background:var(--surface)}
+.suggestion h2{font-size:1.25rem;margin:0 0 1.2rem;color:var(--link)}.suggestion h3{margin:1rem 0 0}.suggestion p{margin:.35rem 0}
+.suggestion .cover .book3d{width:140px;margin:0 auto}.suggestion .ar{font:1.25rem Amiri,serif}
+.suggestion .why{font-size:.88rem;padding:.8rem;border-radius:14px;background:#b99a601f}
+.suggestion-actions{display:grid;gap:.5rem;margin-top:auto;padding-top:1rem}
+.again{text-align:center;margin-top:1.8rem}
+.meter{display:flex;align-items:center;gap:.8rem;margin-top:.6rem;font-size:.82rem;color:var(--muted)}.meter .bar{flex:1;min-width:120px}
+.states{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.states button{font:600 .78rem Inter,system-ui,sans-serif;padding:.4rem .8rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.states button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f1e6cc}
+.writers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.writers a{display:flex;flex-direction:column;gap:.3rem;padding:1.2rem;border-radius:18px;background:var(--surface);color:var(--fg);text-decoration:none}
+.writers strong{font:700 1.2rem Cormorant,serif}.writers small{color:var(--muted)}.writers span{font-size:.88rem}
+@media (max-width:600px){.finder{padding:1.5rem}}
+.quiz .choice{flex-direction:row;text-align:left;font-size:.95rem}
+
+/* étagère et suivi */
+.note{display:block;margin-top:1.2rem;font-weight:600}.note textarea{display:block;width:100%;box-sizing:border-box;margin-top:.4rem;padding:.8rem;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:400 .95rem Inter,system-ui,sans-serif;resize:vertical}
+.small{font-size:.8rem}.checks{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}.checks label{display:flex;flex-direction:row;align-items:center;gap:.4rem}
+.new-list{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}.new-list input{padding:.5rem .9rem;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;max-width:100%}
+.filters{margin-top:1.2rem}.filters small{opacity:.7;margin-left:.2rem}
+.mine{white-space:pre-line;overflow-wrap:anywhere;font-size:.85rem;padding:.7rem .9rem;border-radius:12px;background:#b99a601f}

@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);background-color:var(--bg);background-image:linear-gradient(#f5efe1d9,#f5efe1d9),url(../assets/img/parchment.jpg);background-size:600px;font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+:root.dark body{background-color:#17120f;background-image:none}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:700;line-height:1.15;margin:.2em 0 .5em}
+h1{font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.01em}h2{font-size:1.75rem;margin-top:2.2em}h3{font-size:1.25rem}
+[lang=ar]{font-family:Amiri,serif;line-height:1.8}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main:focus{outline:none}
+.wrap{max-width:1120px;margin:0 auto;padding:1.5rem 1.4rem}
+.wrap.wide{max-width:1320px}
+.prose{max-width:68ch}
+.muted{color:var(--muted);font-size:.9rem}
+.skip{position:absolute;left:-999px;background:var(--gold);color:var(--ink);padding:.5rem;z-index:20}
+.skip:focus{left:.5rem;top:.5rem}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.rule{display:block;width:180px;height:1px;margin:1.1rem 0;background:linear-gradient(90deg,var(--gold),transparent);position:relative}

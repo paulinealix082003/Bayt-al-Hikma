@@ -1,0 +1,60 @@
+/* Les Cités du savoir : villes illustrées, frise, anecdotes, quiz et passeport.
+   Illustrations originales. Contenu à vérifier avant publication. */
+"use strict";
+
+/* Pour remplacer un dessin par une vraie image libre de droits :
+   déposer le fichier dans assets/img/ puis ajouter ici  id: { src: "assets/img/damas.jpg", credit: "Auteur, source, licence" }  */
+const CITY_PHOTOS = {};
+
+const city = (id, tagline, period, landmark, why, text, timeline, facts, quiz) => ({ id, tagline, period, landmark, why, text, timeline, facts, quiz });
+/* quiz : [question, [réponses], index de la bonne, explication] */
+const CITIES = [
+  city("bagdad", "La ville ronde des traducteurs", "VIIIe – XIIIe siècle", "La ville ronde au bord du Tigre", "Transmission et développement des savoirs.",
+    ["Fondée en 762 par le calife abbasside al-Mansûr au bord du Tigre, Bagdad devient en quelques décennies l'une des plus grandes villes du monde. Les routes, les fleuves et la richesse de la cour y attirent savants, copistes et marchands de papier.",
+     "On y traduit en arabe des œuvres grecques, persanes et indiennes, puis on les discute et on les dépasse. La Maison de la Sagesse, Bayt al-Hikma, a donné son nom à cette librairie."],
+    [["762", "Al-Mansûr fonde la ville ronde, appelée Madînat al-Salâm."], ["v. 830", "Sous al-Ma'mûn, traductions et recherches sont en plein essor."], ["1067", "Inauguration de la madrasa Nizâmiyya."], ["1234", "La madrasa Mustansiriyya ouvre ses portes."], ["1258", "Les Mongols prennent la ville : le califat de Bagdad s'éteint."]],
+    [["Un nom de paix", "La ville ronde s'appelait officiellement Madînat al-Salâm, la Cité de la paix."], ["Quatre portes", "Le plan circulaire s'ouvrait par quatre portes vers les grandes régions de l'empire."], ["Un mot devenu courant", "Le mot « algorithme » vient du nom d'al-Khwârizmî, savant actif à Bagdad."]],
+    [["Qui a fondé Bagdad ?", ["Al-Mansûr", "Saladin", "Ulugh Beg"], 0, "Le calife abbasside al-Mansûr, en 762."], ["Quel fleuve la traverse ?", ["Le Nil", "Le Tigre", "Le Guadalquivir"], 1, "Bagdad est bâtie sur le Tigre."], ["Que s'est-il passé en 1258 ?", ["La fondation d'al-Azhar", "La prise de la ville par les Mongols", "La naissance d'al-Bukhârî"], 1, "La prise de Bagdad met fin au califat qui y siégeait."]]),
+  city("cordoue", "La forêt d'arches d'al-Andalus", "VIIIe – XIIIe siècle", "La Grande Mosquée et ses arcs rouges et blancs", "Vie intellectuelle en al-Andalus.",
+    ["Capitale des Omeyyades d'al-Andalus, puis d'un califat proclamé en 929, Cordoue attire juristes, médecins, poètes et copistes. On y cherche les livres jusqu'en Orient.",
+     "Sa Grande Mosquée, commencée en 785 et plusieurs fois agrandie, est aussi un lieu d'enseignement. La ville passe sous domination castillane en 1236."],
+    [["756", "'Abd al-Rahmân Ier établit l'émirat de Cordoue."], ["785", "Début de la construction de la Grande Mosquée."], ["929", "'Abd al-Rahmân III proclame le califat."], ["v. 970", "Sous al-Hakam II, la bibliothèque du palais est célèbre."], ["1236", "La ville est prise par la Castille."]],
+    [["Des colonnes recyclées", "Beaucoup de colonnes de la mosquée viennent d'édifices romains et wisigothiques."], ["Deux arcs pour un", "Les arcs superposés permettent de rehausser le plafond malgré des colonnes courtes."], ["Une cathédrale à l'intérieur", "Après 1236, l'édifice devient une église ; une cathédrale y est ensuite construite."]],
+    [["Quelle forme rend la mosquée célèbre ?", ["Des arcs superposés", "Une ville ronde", "Un minaret en briques"], 0, "Les arcs doubles, aux claveaux rouges et blancs."], ["Quand le califat de Cordoue est-il proclamé ?", ["622", "929", "1258"], 1, "En 929, par 'Abd al-Rahmân III."], ["Quel auteur de « Tawq al-Hamâma » y est né ?", ["Ibn Hazm", "Al-Nawawî", "Al-Tabarî"], 0, "Ibn Hazm est né à Cordoue en 994."]]),
+  city("caire", "La cité d'al-Azhar", "Xe siècle à aujourd'hui", "La mosquée d'al-Azhar et ses minarets", "Enseignement et institutions.",
+    ["Le Caire est fondé en 969 par les Fatimides, qui ouvrent peu après la mosquée d'al-Azhar, devenue au fil des siècles un centre d'enseignement majeur.",
+     "Sous les Ayyoubides puis les Mamelouks, les madrasas se multiplient. La ville devient un grand refuge des savants, et le reste jusqu'à l'époque moderne."],
+    [["969", "Les Fatimides fondent al-Qâhira."], ["972", "Al-Azhar ouvre à la prière."], ["1171", "Saladin met fin au califat fatimide."], ["1250", "Début du pouvoir mamelouk."], ["1382", "Ibn Khaldûn arrive en Égypte, où il enseigne et juge."]],
+    [["La Victorieuse", "Al-Qâhira, le nom arabe du Caire, signifie « la Victorieuse »."], ["Toujours ouverte", "Al-Azhar est encore aujourd'hui une université."], ["L'optique au Caire", "Ibn al-Haytham y mène ses travaux sur la lumière et la vision."]],
+    [["Qui fonde Le Caire en 969 ?", ["Les Fatimides", "Les Mérinides", "Les Samanides"], 0, "La dynastie fatimide, venue d'Afrique du Nord."], ["Quelle institution y est célèbre ?", ["La Qarawiyyîn", "Al-Azhar", "La Nizâmiyya"], 1, "Al-Azhar."], ["Quel historien y devient juge ?", ["Ibn Khaldûn", "Al-Mutanabbî", "Mâlik"], 0, "Ibn Khaldûn, arrivé en 1382."]]),
+  city("damas", "La gardienne des chaînes de transmission", "VIIe siècle à aujourd'hui", "La Grande Mosquée des Omeyyades", "Histoire et transmission des sciences.",
+    ["Capitale du califat omeyyade de 661 à 750, Damas conserve ensuite un rôle savant de premier plan.",
+     "Dans sa Grande Mosquée se tiennent des cercles d'étude. Aux époques ayyoubide et mamelouke, des maisons du hadith et des madrasas s'y développent : al-Nawawî, Ibn Taymiyya, Ibn Kathîr et al-Dhahabî y enseignent."],
+    [["661", "Damas devient la capitale omeyyade."], ["715", "La Grande Mosquée est en voie d'achèvement."], ["v. 1170", "Nûr al-Dîn dote la ville d'une maison du hadith."], ["1277", "Mort d'al-Nawawî, qui y a enseigné."], ["1328", "Mort d'Ibn Taymiyya à la citadelle."]],
+    [["Des paysages en mosaïque", "La cour de la mosquée garde de grandes mosaïques d'arbres et de palais sur fond d'or."], ["Trois minarets", "La Grande Mosquée en compte trois, d'époques différentes."], ["Une montagne témoin", "Le mont Qâsiyûn domine la ville ; à son pied s'est développé le quartier savant d'al-Sâlihiyya."]],
+    [["Quelle dynastie en fait sa capitale ?", ["Les Omeyyades", "Les Fatimides", "Les Artukides"], 0, "Les Omeyyades, de 661 à 750."], ["Quelle montagne domine Damas ?", ["Le Qâsiyûn", "L'Atlas", "Le Sinaï"], 0, "Le mont Qâsiyûn."], ["Qui est l'auteur de « Riyâd al-Sâlihîn » ?", ["Al-Nawawî", "Al-Khwârizmî", "Al-Jâhiz"], 0, "Al-Nawawî, qui a enseigné à Damas."]]),
+  city("boukhara", "La perle de la Transoxiane", "IXe – XIIe siècle", "Le minaret Kalân", "Grands savants et traditions du hadith.",
+    ["Sur les routes de l'Asie centrale, Boukhara prospère sous les Samanides aux IXe et Xe siècles. La cour encourage les lettres en arabe et en persan.",
+     "La ville donne son nom à al-Bukhârî. Le jeune Ibn Sînâ, né dans les environs, y profite de la bibliothèque des princes."],
+    [["709", "La ville entre dans le califat."], ["810", "Naissance d'al-Bukhârî."], ["892", "Elle devient la capitale des Samanides."], ["1127", "Construction du minaret Kalân."], ["1220", "Les armées de Gengis Khan prennent la ville."]],
+    [["Un nom d'origine", "« Al-Bukhârî » signifie tout simplement « le Boukhariote »."], ["Un minaret épargné", "La tradition raconte que Gengis Khan laissa debout le minaret Kalân."], ["Un lecteur de dix-sept ans", "Ibn Sînâ obtint jeune l'accès à la bibliothèque samanide après avoir soigné le prince."]],
+    [["Quel grand savant du hadith en porte le nom ?", ["Al-Bukhârî", "Al-Tirmidhî", "Al-Nasâ'î"], 0, "Al-Bukhârî, né en 810."], ["Comment s'appelle le célèbre minaret ?", ["Kalân", "Hassan", "La Giralda"], 0, "Le minaret Kalân, de 1127."], ["Quelle dynastie en fait sa capitale ?", ["Les Samanides", "Les Idrissides", "Les Omeyyades"], 0, "Les Samanides."]]),
+  city("fes", "La ville de la Qarawiyyîn", "IXe – XVe siècle", "La Qarawiyyîn et ses toits de tuiles vertes", "Patrimoine intellectuel et éducatif.",
+    ["Fondée à la fin du VIIIe siècle sous les Idrissides, Fès accueille des familles venues de Kairouan et d'al-Andalus, qui lui donnent ses deux rives.",
+     "La tradition attribue à Fâtima al-Fihrî la fondation de la mosquée al-Qarawiyyîn en 859, devenue un grand centre d'enseignement. Les Mérinides y bâtissent de nombreuses madrasas."],
+    [["v. 789", "Fondation de la ville sous Idris Ier."], ["859", "Fondation de la mosquée al-Qarawiyyîn."], ["1276", "Les Mérinides créent la ville neuve, Fès Jdid."], ["1355", "Achèvement de la madrasa Bou Inania."], ["1356", "À Fès, le récit de voyage d'Ibn Battûta est mis en forme."]],
+    [["Une fondatrice", "Selon la tradition, la Qarawiyyîn doit sa naissance à une femme, Fâtima al-Fihrî."], ["Des cuves de couleurs", "Les tanneries de la vieille ville fonctionnent encore."], ["Des ruelles sans voitures", "La médina est si étroite que les marchandises y circulent à dos d'animal ou en charrette."]],
+    [["À qui la tradition attribue-t-elle la Qarawiyyîn ?", ["Fâtima al-Fihrî", "Al-Ma'mûn", "Roger II"], 0, "À Fâtima al-Fihrî, en 859."], ["Quelle dynastie y bâtit des madrasas ?", ["Les Mérinides", "Les Samanides", "Les Bouyides"], 0, "Les Mérinides."], ["Quel récit de voyage y est mis en forme ?", ["La Rihla d'Ibn Battûta", "La Nuzha d'al-Idrîsî", "Les Âthâr d'al-Bîrûnî"], 0, "La Rihla, avec Ibn Juzayy."]]),
+  city("medine", "La source de la transmission", "VIIe siècle à aujourd'hui", "La mosquée du Prophète et sa palmeraie", "Premiers cercles d'enseignement du hadith et du droit.",
+    ["Après l'Hégire en 622, Médine devient le centre de la première communauté musulmane.",
+     "Les Compagnons puis leurs élèves y transmettent le hadith. Mâlik ibn Anas y enseigne et compose le Muwatta', et des étudiants de nombreuses régions viennent l'écouter."],
+    [["622", "L'Hégire : le Prophète s'installe à Médine."], ["632", "Mort du Prophète, enterré à Médine."], ["656", "Le centre politique commence à quitter la ville."], ["711", "Naissance de Mâlik ibn Anas."], ["795", "Mort de Mâlik à Médine."]],
+    [["Un ancien nom", "Avant l'Hégire, la ville s'appelait Yathrib."], ["La ville illuminée", "On l'appelle al-Madîna al-Munawwara."], ["Un maître sédentaire", "Mâlik a très peu quitté Médine : ce sont les étudiants qui venaient à lui."]],
+    [["Quel était son nom avant l'Hégire ?", ["Yathrib", "Ukbara", "Amol"], 0, "Yathrib."], ["En quelle année a lieu l'Hégire ?", ["570", "622", "762"], 1, "En 622."], ["Qui y compose le Muwatta' ?", ["Mâlik ibn Anas", "Ibn Sînâ", "Ibn Khaldûn"], 0, "Mâlik ibn Anas."]]),
+  city("samarcande", "La cité du papier et des étoiles", "VIIIe – XVe siècle", "Le Registan et ses coupoles turquoise", "Carrefour des routes, du papier et de l'astronomie.",
+    ["Étape majeure des routes de la soie, Samarcande est réputée pour son papier, qui facilite la diffusion des livres dans le monde musulman.",
+     "Tamerlan en fait sa capitale. Au XVe siècle, son petit-fils Ulugh Beg y construit une madrasa et un observatoire."],
+    [["712", "La ville entre dans le califat."], ["v. 751", "Selon la tradition, la fabrication du papier s'y développe."], ["1370", "Tamerlan en fait sa capitale."], ["1420", "Achèvement de la madrasa d'Ulugh Beg."], ["v. 1428", "Construction de l'observatoire."]],
+    [["Un catalogue du ciel", "L'équipe d'Ulugh Beg dresse un catalogue d'environ mille étoiles."], ["Une place de sable", "« Registan » signifie à peu près « lieu sablonneux »."], ["Le papier voyage", "De Samarcande, la technique du papier gagne Bagdad puis l'Occident."]],
+    [["Quel prince y bâtit un observatoire ?", ["Ulugh Beg", "Al-Hakam II", "Sayf al-Dawla"], 0, "Ulugh Beg."], ["Pour quel produit la ville est-elle réputée ?", ["Le papier", "Le verre", "Le corail"], 0, "Le papier."], ["Quelle grande place la symbolise ?", ["Le Registan", "Le Chella", "La Zaytouna"], 0, "Le Registan."]])
+];

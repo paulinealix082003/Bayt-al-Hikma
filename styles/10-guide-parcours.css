@@ -1,0 +1,61 @@
+/* contenu : guide de lecture, parcours, lignées, époque, sources */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.section{margin-top:3.5rem}.section h2{margin-top:0}
+.folio{display:block;width:100%;height:auto}
+.scholar-head>.folio{width:190px;flex:none;border-radius:50%;box-shadow:var(--shadow)}
+a.portrait-art:hover{transform:translateY(-3px)}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line)}
+.guide h2{margin-top:1rem;font-size:1.45rem}
+.guide-plan ol{padding-left:1.3rem}.guide-plan li{padding:.35rem 0;border-bottom:1px solid var(--line)}.guide-plan li::marker{font:700 1.1rem Cormorant,serif;color:var(--link)}
+.ideas{list-style:none;padding:0}.ideas li{padding:.6rem 0 .6rem 1.4rem;position:relative;font:500 1.2rem/1.35 Cormorant,serif}
+.ideas li::before{content:"";position:absolute;left:0;top:1.1rem;width:7px;height:7px;rotate:45deg;background:var(--gold)}
+.level{display:flex;align-items:center;gap:.6rem;font-size:.85rem}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold)}.dots i.on{background:var(--gold)}
+.reading h3{margin:1rem 0 .5rem}
+.next-book{display:flex;gap:.9rem;align-items:center;padding:.5rem;border-radius:12px;text-decoration:none;color:var(--fg)}
+.next-book:hover{background:var(--surface)}.next-book svg{width:48px;flex:none;border-radius:2px}
+.next-book strong{display:block;font:700 1.05rem/1.2 Cormorant,serif}.next-book small{color:var(--muted)}
+.path{margin-top:3rem;padding:1.8rem;background:var(--surface);border-radius:20px}
+.path header h2{margin:0}.path header p{margin:.2rem 0 1.4rem;color:var(--muted)}
+.path ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.8rem;list-style:none;padding:0;margin:0;counter-reset:step}
+.path li{counter-increment:step;text-align:center}
+.path li::before{content:counter(step);display:grid;place-items:center;width:30px;height:30px;margin:0 auto 1rem;border-radius:50%;border:1px solid var(--gold);font:700 1rem Cormorant,serif}
+.path li a{display:block;text-decoration:none;color:var(--fg)}.path .book3d{width:min(70%,130px);margin:0 auto .9rem}
+.path li p{margin:.3rem 0;font-size:.88rem}.path li small{color:var(--muted)}
+.teasers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.teaser{display:flex;flex-direction:column;gap:.2rem;padding:1.6rem;background:var(--surface);border-radius:18px;text-decoration:none;color:var(--fg);transition:box-shadow .25s,transform .25s}
+.teaser:hover{box-shadow:var(--shadow)}.teaser strong{font:700 1.35rem Cormorant,serif}.teaser small{color:var(--muted)}
+.stack{display:flex;height:130px;margin-bottom:1rem}.stack svg{height:130px;width:auto;margin-right:-26px;box-shadow:6px 0 14px -6px #0008;border-radius:2px}
+.lineage{display:flex;flex-direction:column;align-items:center}
+.gen{text-align:center}.gen h3{margin:0 0 .5rem;font-size:1rem;color:var(--muted)}
+.gen>div{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.gen>div>*{padding:.55rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;font:700 1.1rem Cormorant,serif;text-decoration:none}
+.gen a{border-color:var(--gold)}
+.gen+.gen::before{content:"";display:block;width:1px;height:34px;margin:.4rem auto;background:var(--gold)}
+.gen.self strong{background:var(--green);color:#f1e6cc;border-color:var(--green)}
+.era{list-style:none;padding:0}.era li{display:grid;grid-template-columns:11rem minmax(0,1fr) 7rem;gap:1rem;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.era .bar{display:block;height:8px;border-radius:4px;background:#b99a60}.era .bar.self{background:var(--wine)}.era small{color:var(--muted);text-align:right}
+@media (max-width:1000px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}.reading{grid-column:1/-1}}
+@media (max-width:700px){.guide{grid-template-columns:minmax(0,1fr);gap:1rem}.reading{grid-column:auto}.path{padding:1.2rem}.path ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .era li{grid-template-columns:8rem minmax(0,1fr);gap:.5rem}.era small{display:none}}
+.travel-map .globe-help{display:none}
+.night:last-child{margin-bottom:-5rem}
+.sheet{background:var(--surface);color:var(--fg);border-radius:16px}
+@media (max-width:700px){body>header nav{width:100%;justify-content:space-between;gap:.4rem .7rem;font-size:.8rem;flex-wrap:wrap}body>header nav>a[href="#/"]{display:none}.head h2{font-size:1.5rem}}
+main{min-height:100vh}
+
+/* parties toujours visibles, globe épuré, lumières */
+.part{border-top:1px solid var(--line);padding:.4rem 0 1.4rem}.part h2{margin:1rem 0 .6rem;font-size:1.45rem}
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.globe-box{background:radial-gradient(circle at 50% 45%,#163a2f,#0a1c17 75%);border:0;border-radius:18px}
+.atlas>.globe-box{border-radius:0}
+.globe-box .zoom button{width:34px;height:34px;border-radius:50%;border:1px solid #d6b57155;background:#0c231ccc;color:#f4efe0}
+.globe-help{display:none}
+
+/* neuf rayons */
+@media (min-width:1000px){.collections{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cities{max-height:11rem;overflow-y:auto}
+.sky-scroll{overflow-x:auto}
+.sky-scroll .sky{display:block;width:100%;min-width:960px;height:1000px;touch-action:auto}
+.portrait-art .folio{border-radius:50%}
+.duo .portrait-art{border-radius:50%;background:none;box-shadow:none;overflow:hidden;align-self:center;aspect-ratio:1;height:auto}

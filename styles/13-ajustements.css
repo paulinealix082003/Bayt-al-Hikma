@@ -1,0 +1,38 @@
+/* V13 : cohérence et lisibilité */
+.page-title{margin:.4rem 0 1.6rem}.page-title h1{margin:0}.page-title p{margin:.2rem 0 0;color:var(--muted);font-size:1.05rem}
+.muted,.card .muted{font-size:.95rem}.teaser small{font-size:.9rem;color:var(--muted)}
+.more{text-align:center;margin:1.8rem 0}
+.card{position:relative}
+.card .btn.add,.card .btn{margin-bottom:0}
+.card .shelf-add{position:absolute;top:.5rem;right:.5rem;margin:0!important;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--link);cursor:pointer;box-shadow:var(--shadow)}
+.dark .card .shelf-add{background:#29231f}.card .shelf-add:hover{background:var(--gold);color:#29231f}.card .shelf-add .ico{width:18px;height:18px}
+.door .all-tile{display:grid;place-items:center;width:78%;aspect-ratio:2/3;margin:0 auto .8rem;border-radius:12px;background:var(--green);border:3px double var(--gold)}.door .all-tile svg{width:55%;height:auto}
+.about .portals,.about .flips{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:1100px){
+  .product>.gallery{position:sticky;top:92px}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
+.chips button{padding:.4rem .9rem;border-radius:2rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:.88rem;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#f1e6cc}
+.links-of .head{flex-wrap:wrap;gap:.6rem}.links-of h2{font-size:1.5rem}
+.atlas .cities button{font-size:.9rem;padding:.5rem .8rem;border-radius:2rem}
+.writers{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:.6rem}.writers a{padding:.7rem .9rem;border-radius:14px;gap:.1rem}.writers strong{font-size:1.08rem}
+#burger{display:none;cursor:pointer}
+@media (max-width:700px){
+  body>header{position:sticky;top:0;justify-content:flex-end;gap:.4rem;padding:.5rem .7rem}
+  body>header .logo{margin-right:auto}
+  #burger{display:grid;place-items:center}
+  body>header:not(.open) nav,body>header:not(.open) #search{display:none}
+  body>header.open nav{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;font-size:1rem}
+  body>header.open nav>a[href="#/"]{display:block}
+  body>header.open{max-height:100vh;overflow-y:auto}
+  .about .portals,.about .flips{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .people .person{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:.9rem;text-align:left;align-items:center;justify-items:start;padding:.6rem .8rem;border-radius:16px}
+  .people .person .seal{grid-row:1/span 3;width:58px;height:58px;font-size:.7rem;padding:.2rem;overflow:hidden}
+  .people .person strong{margin:0;font-size:1.15rem}
+}
+@media (max-width:380px){body>header .logo small{display:none}}
+@media (max-width:380px){.tabs{flex-wrap:wrap;gap:.3rem .8rem}.tabs a{font-size:1rem}body>header{gap:.25rem}body>header .logo{font-size:1rem;gap:.4rem}body>header .round{width:34px;height:34px}}
+.atlas .cities{max-height:none}
+@media (max-width:700px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem}.chips button{flex:none}}
