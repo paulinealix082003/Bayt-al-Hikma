@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayt al-Hikma — La Maison de la Sagesse</title>
+  <meta name="claude:search" content="Librairie islamique fictive en français : livres classiques en reliures dorées, biographies de savants, globe des voyages et constellation des influences. Projet de portfolio, sans achat réel.">
+  <meta name="description" content="Bayt al-Hikma, librairie islamique fictive : projet de portfolio.">
+  <link rel="stylesheet" href="styles/01-polices.css">
+  <link rel="stylesheet" href="styles/02-theme.css">
+  <link rel="stylesheet" href="styles/03-base.css">
+  <link rel="stylesheet" href="styles/04-entete.css">
+  <link rel="stylesheet" href="styles/05-accueil.css">
+  <link rel="stylesheet" href="styles/06-catalogue-fiche.css">
+  <link rel="stylesheet" href="styles/07-savants-atlas.css">
+  <link rel="stylesheet" href="styles/08-panier.css">
+  <link rel="stylesheet" href="styles/09-mobile.css">
+  <link rel="stylesheet" href="styles/10-guide-parcours.css">
+  <link rel="stylesheet" href="styles/11-quiz-etagere.css">
+  <link rel="stylesheet" href="styles/12-cites-a-propos.css">
+  <link rel="stylesheet" href="styles/13-ajustements.css">
+  <link rel="stylesheet" href="styles/14-parcours.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header>
+    <a class="logo" href="#/"><span class="logo-mark"></span><span>Bayt al-Hikma<small>Librairie Islamique</small></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#/">Accueil</a>
+      <details class="menu"><summary>Livres</summary><div id="books-menu"></div></details>
+      <a href="#/parcours">Parcours</a>
+      <a href="#/savants">Les savants</a>
+      <a href="#/cites">Les Cités</a>
+      <a href="#/atlas">Atlas du savoir</a>
+      <a href="#/a-propos">À propos</a>
+    </nav>
+    <form id="search" role="search">
+      <input type="search" name="q" placeholder="Rechercher un livre…" aria-label="Rechercher un livre" maxlength="80">
+    </form>
+    <button id="theme" class="round" type="button" aria-label="Changer de thème">◐</button>
+    <a class="round" href="#/favoris" aria-label="Mon étagère"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-8-4.500-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.500-8 11-8 11z"/></svg></a>
+    <a class="round cart" href="#/panier"><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10L20 7H6M9 20h.01M17 20h.01"/></svg><span id="cart-count">0</span></a>
+    <button id="burger" class="round" type="button" aria-label="Menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <p><strong>Site fictif</strong> à vocation pédagogique. Aucun achat réel.</p>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Ce site nécessite JavaScript.</noscript>
+  <script src="config.js"></script>
+  <script src="content/categories.js"></script>
+  <script src="content/places.js"></script>
+  <script src="content/authors.js"></script>
+  <script src="content/books.js"></script>
+  <script src="content/relations.js"></script>
+  <script src="content/glossary.js"></script>
+  <script src="content/journeys.js"></script>
+  <script src="content/bios.js"></script>
+  <script src="content/guide.js"></script>
+  <script src="content/reading-paths.js"></script>
+  <script src="content/scholar-links.js"></script>
+  <script src="vendor/d3-array.min.js"></script>
+  <script src="vendor/d3-geo.min.js"></script>
+  <script src="vendor/land.js"></script>
+  <script src="src/core/store.js"></script>
+  <script src="src/visuals/art.js"></script>
+  <script src="src/visuals/globe.js"></script>
+  <script src="src/visuals/graph.js"></script>
+  <script src="src/visuals/fx.js"></script>
+  <script src="src/pages/recommendations.js"></script>
+  <script src="src/pages/finder.js"></script>
+  <script src="src/pages/paths.js"></script>
+  <script src="src/pages/shelf.js"></script>
+  <script src="content/cities.js"></script>
+  <script src="src/visuals/city-art.js"></script>
+  <script src="src/pages/cities.js"></script>
+  <script src="src/core/page-title.js"></script>
+  <script src="content/about.js"></script>
+  <script src="src/pages/about.js"></script>
+  <script src="src/core/utils.js"></script>
+  <script src="src/core/components.js"></script>
+  <script src="src/pages/home.js"></script>
+  <script src="src/pages/catalogue.js"></script>
+  <script src="src/core/globe-box.js"></script>
+  <script src="src/pages/book.js"></script>
+  <script src="src/pages/scholars.js"></script>
+  <script src="src/pages/constellation.js"></script>
+  <script src="src/pages/atlas.js"></script>
+  <script src="src/pages/cart.js"></script>
+  <script src="src/core/main.js"></script>
+</body>
+</html>
